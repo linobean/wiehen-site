@@ -2,6 +2,16 @@
 // The Lottie player (and its WebAssembly) only loads when a slide with a Lottie is first shown.
 const root = document.querySelector('.projects');
 
+// Screen recordings play only while their project, and their gallery slide if any, is showing
+function syncVideos() {
+  document.querySelectorAll('.projects video').forEach((v) => {
+    const project = v.closest('.project');
+    const slide = v.closest('.gallery__slide');
+    const visible = project.classList.contains('is-active') && (!slide || slide.classList.contains('is-active'));
+    if (visible) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  });
+}
+
 if (root) {
   const slides = [...root.querySelectorAll('.project')];
   const titleEl = root.querySelector('[data-title]');
@@ -32,10 +42,7 @@ if (root) {
     s.querySelectorAll('template[data-lottie]').forEach((t) => {
       loadLottie().then(() => t.replaceWith(t.content.cloneNode(true)));
     });
-    // Screen recordings play only while their project is showing
-    root.querySelectorAll('video').forEach((v) => {
-      if (s.contains(v)) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-    });
+    syncVideos();
     if (dir) history.replaceState(null, '', '#' + s.id);
   };
 
@@ -74,8 +81,10 @@ document.querySelectorAll('.gallery').forEach((g) => {
   const show = (n) => {
     k = (n + imgs.length) % imgs.length;
     imgs.forEach((im, j) => { im.classList.toggle('is-active', j === k); im.hidden = j !== k; });
-    imgs[(k + 1) % imgs.length].loading = 'eager'; // warm up the next screen
+    const next = imgs[(k + 1) % imgs.length];
+    if (next.tagName === 'IMG') next.loading = 'eager'; // warm up the next screen
     count.textContent = `${k + 1} / ${imgs.length}`;
+    syncVideos();
   };
   g.querySelector('.gallery__arrow--prev').addEventListener('click', () => show(k - 1));
   g.querySelector('.gallery__arrow--next').addEventListener('click', () => show(k + 1));
