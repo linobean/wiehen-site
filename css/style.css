@@ -336,19 +336,20 @@ footer a { color: inherit; }
   padding: 133px var(--p-inset) 160px;
   font-size: 20px;               /* body text, as in Figma */
   font-weight: 300;
-  line-height: 40px;
+  line-height: 30px;             /* body line height, as in Figma */
   letter-spacing: 1.04px;
 }
 .project__copy h3 {
   margin: 0 0 40px;
   font: inherit;
   font-size: clamp(24px, 2.1vw, 30px);   /* heading stays 30px on desktop */
+  line-height: 40px;
   font-weight: 500;
 }
 .project__copy p { margin: 0 0 12px; }
 .project__copy ul,
 .project__copy ol { margin: 0 0 12px; padding-left: 1.2em; }
-.project__copy h4 { margin: 40px 0 0; font-size: inherit; font-weight: 500; letter-spacing: inherit; }
+.project__copy h4 { margin: 30px 0 0; font-size: inherit; font-weight: 500; letter-spacing: inherit; }
 .project__copy h3 + h4 { margin-top: 0; }
 .project__copy strong { font-weight: 500; }
 .project__copy > * { max-width: 1034px; }
@@ -357,9 +358,8 @@ footer a { color: inherit; }
 @media (max-width: 720px) {
   .projects__header { padding-right: 170px; }
   .projects__nav { top: 28px; gap: 8px; }
-  .project__copy { padding-top: 64px; padding-bottom: 96px; line-height: 34px; }
+  .project__copy { padding-top: 64px; padding-bottom: 96px; }
   .project__copy h3 { margin-bottom: 34px; }
-  .project__copy h4 { margin-top: 34px; }
 }
 
 /* IDnow verification: the live CSS phone with the screen slideshow, rising out of the bottom edge */
