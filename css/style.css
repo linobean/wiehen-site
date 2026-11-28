@@ -362,6 +362,10 @@ footer a { color: inherit; }
   .project__copy h3 { margin-bottom: 34px; }
 }
 
+/* Phone with a screen recording (PEQ): video fills the width and sits at the bottom; the gap under the notch takes the app's nav-bar blue */
+.phone-screen--video { background: #66b6ff; }
+.phone-screen--video video { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; }
+
 /* IDnow verification: the live CSS phone with the screen slideshow, rising out of the bottom edge */
 .project__media--phone { container-type: inline-size; }
 .project__media--phone .phone { margin-top: calc(70 * var(--s)); }
