@@ -226,7 +226,8 @@ footer a { color: inherit; }
   --p-text: #1a1c22;
   --p-arrow: #aabfcc;
   --p-arrow-hover: #7f99aa;
-  --p-inset: clamp(20px, 9.24vw, 133px);
+  /* Same left/right edge as the hero's .wrap: centred 1186px column, with the same side gutter */
+  --p-inset: max(clamp(20px, 4.75vw, 64px), calc(50% - var(--wrap) / 2));
   padding: 0;
   border-top: 0;
   background: #fff;
@@ -260,7 +261,7 @@ footer a { color: inherit; }
 .projects__nav {
   position: absolute;
   top: 56px;
-  right: clamp(12px, 2.5vw, 58px);
+  right: calc(var(--p-inset) - 6px); /* arrow strokes sit flush with the column edge */
   display: flex;
   gap: 32px;
 }
@@ -332,7 +333,6 @@ footer a { color: inherit; }
 .project__lottie dotlottie-wc { display: block; width: 100%; height: 100%; }
 
 .project__copy {
-  max-width: 1034px;
   padding: 133px var(--p-inset) 160px;
   font-size: 20px;               /* body text, as in Figma */
   font-weight: 300;
@@ -351,6 +351,7 @@ footer a { color: inherit; }
 .project__copy h4 { margin: 40px 0 0; font-size: inherit; font-weight: 500; letter-spacing: inherit; }
 .project__copy h3 + h4 { margin-top: 0; }
 .project__copy strong { font-weight: 500; }
+.project__copy > * { max-width: 1034px; }
 .project__copy > :last-child { margin-bottom: 0; }
 
 @media (max-width: 720px) {
