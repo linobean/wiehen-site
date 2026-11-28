@@ -353,6 +353,8 @@ footer a { color: inherit; }
 .project__copy h3 + h4 { margin-top: 0; }
 .project__copy strong { font-weight: 500; }
 .project__copy > * { max-width: 1034px; }
+.project__photo { margin: 40px 0; max-width: 769px; }
+.project__photo img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .project__copy > :last-child { margin-bottom: 0; }
 
 @media (max-width: 720px) {
