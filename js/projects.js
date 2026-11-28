@@ -32,6 +32,10 @@ if (root) {
     s.querySelectorAll('template[data-lottie]').forEach((t) => {
       loadLottie().then(() => t.replaceWith(t.content.cloneNode(true)));
     });
+    // Screen recordings play only while their project is showing
+    root.querySelectorAll('video').forEach((v) => {
+      if (s.contains(v)) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    });
     if (dir) history.replaceState(null, '', '#' + s.id);
   };
 
