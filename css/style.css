@@ -261,13 +261,15 @@ footer a { color: inherit; }
 .projects__nav {
   position: absolute;
   top: 56px;
-  right: calc(var(--p-inset) - 6px); /* arrow strokes sit flush with the column edge */
+  right: calc(var(--p-inset) - 7px); /* arrow strokes sit flush with the column edge */
   display: flex;
-  gap: 32px;
+  gap: 28px;
 }
 .projects__arrow {
-  width: 64px;
+  width: 48px;                  /* 48px tap target around the 40x30 arrow */
   height: 48px;
+  display: grid;
+  place-items: center;
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -279,7 +281,7 @@ footer a { color: inherit; }
 .projects__arrow:hover { color: var(--p-arrow-hover); }
 .projects__arrow:active { transform: scale(.94); }
 .projects__arrow:focus-visible { outline: 3px solid var(--p-arrow-hover); outline-offset: 2px; }
-.projects__arrow svg { display: block; width: 64px; height: 48px; overflow: visible; }
+.projects__arrow svg { display: block; width: 40px; height: 30px; overflow: visible; } /* Figma: 39.5 x 29.7, 3.7px stroke */
 .projects__status {
   position: absolute;
   width: 1px; height: 1px;
