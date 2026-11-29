@@ -152,7 +152,7 @@ img { max-width: 100%; }
   mix-blend-mode: multiply; /* the illustration's white background takes on the hero colour */
 }
 .hero-copy {
-  max-width: 977px;
+  max-width: 1092px;
   margin-top: clamp(28px, 4.3vw, 62px);
   font-size: clamp(20px, 2.08vw, 30px);
   font-weight: 300;
