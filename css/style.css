@@ -215,6 +215,16 @@ footer {
 footer a { color: inherit; }
 .footer-link { min-height: 44px; margin-left: 12px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 
+/* Privacy policy page */
+.policy { padding: 153px 0 65px; font-size: 18px; }
+.policy .wrap > * { max-width: 70ch; }
+.policy h1, .policy h2, .policy h3 { color: var(--ink); font-weight: 900; line-height: 1.2; }
+.policy h1 { margin: 0 0 16px; font-size: clamp(36px, 5vw, 64px); }
+.policy h2 { margin: 48px 0 12px; font-size: 28px; }
+.policy h3 { margin: 32px 0 8px; font-size: 20px; }
+.policy p { margin: 0 0 16px; }
+.policy a { color: inherit; }
+
 /* Analytics choice: shown by js/analytics.js until the visitor decides */
 .consent {
   position: fixed;
@@ -231,6 +241,7 @@ footer a { color: inherit; }
   line-height: 1.5;
 }
 .consent p { margin: 0 0 16px; }
+.consent a { color: inherit; }
 .consent__actions { display: flex; gap: 10px; }
 .consent__actions button { flex: 1; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--nav-cta); color: #000000; font: inherit; font-weight: 500; cursor: pointer; }
 
