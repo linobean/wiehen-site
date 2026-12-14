@@ -61,7 +61,7 @@
     notice.tabIndex = -1;
     notice.setAttribute('aria-label', 'Analytics choice');
     notice.innerHTML = `
-      <p>Can I record how you use this site? PostHog would store an ID in your browser and replay your clicks, scrolling and mouse movement, so I can improve the site. You can change this in the footer.</p>
+      <p>Can I record how you use this site? PostHog would store an ID in your browser and replay your clicks, scrolling and mouse movement, so I can improve the site. You can change this in the footer. <a href="privacy.html">Privacy policy</a></p>
       <div class="consent__actions">
         <button type="button" data-choice="declined">No thanks</button>
         <button type="button" data-choice="allowed">Allow</button>
