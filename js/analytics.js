@@ -77,6 +77,8 @@
   if (choice === 'allowed') startPostHog();
   else {
     clearPostHogData();
-    if (choice !== 'declined') showNotice();
+    // Legal pages must be readable without a pop-up; the footer link still opens the notice there
+    const quiet = document.body.hasAttribute('data-quiet-consent');
+    if (choice !== 'declined' && !quiet) showNotice();
   }
 })();
