@@ -7,6 +7,7 @@ Simple static site for wiehen.com, currently deployed via nginx on a DigitalOcea
 ```
 index.html                   Homepage (floating nav, hero with illustration, about, focus areas, contact)
 css/style.css                 Homepage styling — auto light/dark based on system preference (hero stays light)
+files/                       CV linked from the nav (replace the PDF and update the link in index.html)
 privacy.html                 Privacy policy (update it when tracking, hosting or email providers change)
 impressum.html               Impressum (legal notice required for German business sites)
 js/analytics.js              PostHog analytics and session replay, loaded only with consent
